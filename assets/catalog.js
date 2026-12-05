@@ -870,3 +870,5 @@ function installInlineBooking(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installInlineBooking);else installInlineBooking();
 
 function removeScheduleTab(){document.querySelectorAll('nav button').forEach(button=>{if(button.textContent.trim()==='Installation schedule')button.remove();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeScheduleTab);else removeScheduleTab();
+
+(function(){function addAdmin(){const nav=document.querySelector('nav.nav');if(!nav||document.getElementById('adminLink'))return;const a=document.createElement('a');a.id='adminLink';a.href='https://isc-carplay-installation.mr1world2wide.workers.dev/owner';a.textContent='ADMIN';a.style.cssText='margin-left:auto;align-self:center;padding:10px 18px;font-weight:700;color:#063d78;text-decoration:none';nav.style.display='flex';nav.append(a);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAdmin);else addAdmin();})();
