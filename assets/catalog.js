@@ -7,7 +7,7 @@ const stock=[
 ["Mercedes-Benz","Sprinter",2018,2025,"10.1\"","4CORE • 4GB/64GB",220,"CR129"],
 ["Chrysler","PT Cruiser",2003,2005,"6.86\"","4CORE • 2GB/32GB",200,"CR128"],
 ["Mini","Cooper R56",2007,2014,"9\"","4CORE • 2GB/32GB",300,"CR127"],
-["Dodge","Ram 1500 / 2500 / 3500",2009,2012,"10.1\"","4CORE • 2GB/32GB • Rotating screen",175,"CR126"],
+["Dodge","Ram 1500 / 2500 / 3500",2009,2012,"10.1\"","4CORE • 2GB/32GB • Rotating screen",175,"CR126","sold"],
 ["Dodge","Challenger",2015,2023,"8.4\"","4CORE • 2GB/64GB • Factory 8.4″ screen only",190,"CR125"],
 ["Mercedes-Benz","C-Class W203",2003,2009,"9\"","4CORE • 4GB/64GB",200,"CR124"],
 ["Honda","Civic",2012,2015,"","8CORE • 2GB/32GB",300,"CR123"],
@@ -894,6 +894,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function removeScheduleTab(){document.querySelectorAll('nav button').forEach(button=>{if(button.textContent.trim()==='Installation schedule')button.remove();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeScheduleTab);else removeScheduleTab();
 
 (function(){function addAdmin(){const nav=document.querySelector('nav.nav');if(!nav||document.getElementById('adminLink'))return;const a=document.createElement('a');a.id='adminLink';a.href='https://isc-carplay-installation.mr1world2wide.workers.dev/owner';a.textContent='ADMIN';a.style.cssText='margin-left:auto;align-self:center;padding:10px 18px;font-weight:700;color:#063d78;text-decoration:none';nav.style.display='flex';nav.append(a);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAdmin);else addAdmin();})();
+
 
 
 
