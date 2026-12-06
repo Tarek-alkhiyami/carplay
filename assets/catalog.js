@@ -1,6 +1,7 @@
 function productUrl(x){return '/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/';}
 
 const stock=[
+["Chrysler","PT Cruiser",2003,2005,"6.86\"","4CORE • 2GB/32GB",200,"CR128"],
 ["Mini","Cooper R56",2007,2014,"9\"","4CORE • 2GB/32GB",300,"CR127"],
 ["Dodge","Ram 1500 / 2500 / 3500",2009,2012,"10.1\"","4CORE • 2GB/32GB • Rotating screen",175,"CR126"],
 ["Dodge","Challenger",2015,2023,"8.4\"","4CORE • 2GB/64GB • Factory 8.4″ screen only",190,"CR125"],
@@ -436,6 +437,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ CR128:["images/CR128/01.png","images/CR128/02.jpg","images/CR128/03.jpg","images/CR128/04.jpg","images/CR128/05.jpg","images/CR128/06.jpg","images/CR128/07.jpg","images/CR128/08.jpg"],
  CR127:["images/CR127/01.jpg","images/CR127/02.jpg","images/CR127/03.jpg","images/CR127/04.jpg","images/CR127/05.jpg","images/CR127/06.jpg","images/CR127/07.jpg","images/CR127/08.jpg"],
  CR126:["images/CR126/01.png","images/CR126/02.jpg","images/CR126/03.jpg"],
  CR125:["images/CR061/01.jpg","images/CR061/02.jpg","images/CR061/03.jpg","images/CR061/04.jpg","images/CR061/05.jpg","images/CR061/06.jpg","images/CR061/07.jpg","images/CR061/08.jpg"],
