@@ -1,6 +1,7 @@
 function productUrl(x){return '/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/';}
 
 const stock=[
+["Chevrolet","Silverado 1500",2007,2013,"7\"","8CORE • 2GB/32GB",140,"CR135"],
 ["Chevrolet","Silverado 1500",2007,2013,"8\"","4CORE • 2GB/32GB",140,"CR134"],
 ["Nissan","Altima",2013,2018,"9\"","4CORE • 4GB/64GB",170,"CR133"],
 ["Mercedes-Benz","SLK",2004,2010,"9\"","4CORE • 2GB/32GB",160,"CR132"],
@@ -445,6 +446,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ CR135:["images/CR119/main.png","images/CR070/02.jpg","images/CR070/03.jpg","images/CR070/04.jpg","images/CR070/05.jpg","images/CR070/06.jpg","images/CR070/07.jpg","images/CR070/08.jpg"],
  CR134:["images/CR119/main.png","images/CR070/02.jpg","images/CR070/03.jpg","images/CR070/04.jpg","images/CR070/05.jpg","images/CR070/06.jpg","images/CR070/07.jpg","images/CR070/08.jpg"],
  CR133:["images/CR018/01.png","images/CR018/02.avif","images/CR018/03.avif","images/CR018/04.avif","images/CR018/05.avif","images/CR018/06.avif","images/CR018/07.avif","images/CR018/08.avif"],
  CR132:["images/CR132/01.jpg","images/CR132/02.jpg","images/CR132/03.jpg","images/CR132/04.jpg","images/CR132/05.jpg","images/CR132/06.jpg","images/CR132/07.jpg","images/CR132/08.jpg"],
