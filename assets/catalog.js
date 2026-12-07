@@ -1,6 +1,7 @@
 function productUrl(x){return '/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/';}
 
 const stock=[
+["Mercedes-Benz","SLK",2004,2010,"9\"","4CORE • 2GB/32GB",160,"CR132"],
 ["Toyota","Camry",2012,2014,"10.1\"","4CORE • 2GB/32GB",150,"CR099R2"],
 ["Jeep","Grand Cherokee",2011,2013,"10.1\"","4CORE • 2GB/64GB",170,"CR131"],
 ["Toyota","RAV4",2018,2020,"10\"","4CORE • 2GB/64GB",180,"CR130"],
@@ -441,6 +442,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ CR132:["images/CR132/01.jpg","images/CR132/02.jpg","images/CR132/03.jpg","images/CR132/04.jpg","images/CR132/05.jpg","images/CR132/06.jpg","images/CR132/07.jpg","images/CR132/08.jpg"],
  "CR099R2":["images/CR099/01.jpg","images/CR099/02.jpg","images/CR099/03.jpg","images/CR099/04.jpg","images/CR099/05.jpg","images/CR099/06.jpg","images/CR099/07.jpg","images/CR099/08.jpg"],
  CR131:["images/CR131/01.png","images/CR131/02.jpg","images/CR131/03.jpg","images/CR131/04.jpg","images/CR131/05.jpg","images/CR131/06.jpg","images/CR131/07.jpg","images/CR131/08.jpg"],
  CR130:["images/CR130/01.jpg","images/CR130/02.jpg","images/CR130/03.jpg","images/CR130/04.jpg","images/CR130/05.jpg","images/CR130/06.jpg","images/CR130/07.jpg","images/CR130/08.jpg"],
@@ -894,14 +896,3 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function removeScheduleTab(){document.querySelectorAll('nav button').forEach(button=>{if(button.textContent.trim()==='Installation schedule')button.remove();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeScheduleTab);else removeScheduleTab();
 
 (function(){function addAdmin(){const nav=document.querySelector('nav.nav');if(!nav||document.getElementById('adminLink'))return;const a=document.createElement('a');a.id='adminLink';a.href='https://isc-carplay-installation.mr1world2wide.workers.dev/owner';a.textContent='ADMIN';a.style.cssText='margin-left:auto;align-self:center;padding:10px 18px;font-weight:700;color:#063d78;text-decoration:none';nav.style.display='flex';nav.append(a);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAdmin);else addAdmin();})();
-
-
-
-
-
-
-
-
-
-
-
