@@ -1,6 +1,8 @@
 function productUrl(x){return '/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/';}
 
 const stock=[
+["Toyota","RAV4",2013,2018,"10.1\"","4CORE • 4GB/64GB",175,"CR137"],
+["Toyota","RAV4",2013,2018,"10.1\"","4CORE • 4GB/64GB",175,"CR136"],
 ["Chevrolet","Silverado 1500",2007,2013,"7\"","8CORE • 2GB/32GB",140,"CR135"],
 ["Chevrolet","Silverado 1500",2007,2013,"8\"","4CORE • 2GB/32GB",140,"CR134"],
 ["Nissan","Altima",2013,2018,"9\"","4CORE • 4GB/64GB",170,"CR133"],
@@ -446,6 +448,8 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ CR137:["images/CR104/01.jpg","images/CR104/02.jpg","images/CR104/03.jpg","images/CR104/04.jpg","images/CR104/05.jpg","images/CR104/06.jpg","images/CR104/07.jpg","images/CR104/08.jpg"],
+ CR136:["images/CR104/01.jpg","images/CR104/02.jpg","images/CR104/03.jpg","images/CR104/04.jpg","images/CR104/05.jpg","images/CR104/06.jpg","images/CR104/07.jpg","images/CR104/08.jpg"],
  CR135:["images/CR119/main.png","images/CR070/02.jpg","images/CR070/03.jpg","images/CR070/04.jpg","images/CR070/05.jpg","images/CR070/06.jpg","images/CR070/07.jpg","images/CR070/08.jpg"],
  CR134:["images/CR119/main.png","images/CR070/02.jpg","images/CR070/03.jpg","images/CR070/04.jpg","images/CR070/05.jpg","images/CR070/06.jpg","images/CR070/07.jpg","images/CR070/08.jpg"],
  CR133:["images/CR018/01.png","images/CR018/02.avif","images/CR018/03.avif","images/CR018/04.avif","images/CR018/05.avif","images/CR018/06.avif","images/CR018/07.avif","images/CR018/08.avif"],
