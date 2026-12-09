@@ -451,7 +451,7 @@ function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelecto
 
 const productImages={
  "CR084R2":["images/CR084/01.jpg","images/CR084/02.png","images/CR084/03.png","images/CR084/04.jpg","images/CR084/05.jpg","images/CR084/06.jpg","images/CR084/07.jpg","images/CR084/08.jpg"],
- CR138:["images/CR138/01.png"],
+ CR138:["images/CR034/1.jpg","images/CR034/2.jpg","images/CR034/3.jpg","images/CR034/4.jpg","images/CR034/5.jpg","images/CR034/6.jpg","images/CR034/7.jpg","images/CR034/8.jpg","images/CR138/wiring.jpg"],
  CR137:["images/CR104/01.jpg","images/CR104/02.jpg","images/CR104/03.jpg","images/CR104/04.jpg","images/CR104/05.jpg","images/CR104/06.jpg","images/CR104/07.jpg","images/CR104/08.jpg"],
  "CR136 / CR137":["images/CR104/01.jpg","images/CR104/02.jpg","images/CR104/03.jpg","images/CR104/04.jpg","images/CR104/05.jpg","images/CR104/06.jpg","images/CR104/07.jpg","images/CR104/08.jpg"],
  CR135:["images/CR119/main.png","images/CR070/02.jpg","images/CR070/03.jpg","images/CR070/04.jpg","images/CR070/05.jpg","images/CR070/06.jpg","images/CR070/07.jpg","images/CR070/08.jpg"],
@@ -533,7 +533,7 @@ const productImages={
  CR037:["images/CR037/01.jpg","images/CR037/02.png","images/CR037/03.png","images/CR037/04.jpg","images/CR037/05.jpg","images/CR037/06.jpg","images/CR037/07.jpg","images/CR037/08.jpg"],
  CR035:["images/CR035/01.jpg","images/CR035/02.jpg","images/CR035/03.jpg","images/CR035/04.jpg","images/CR035/05.jpg","images/CR035/06.jpg","images/CR035/07.jpg","images/CR035/08.jpg"],
  CR039:["images/CR035/01.jpg","images/CR035/02.jpg","images/CR035/03.jpg","images/CR035/04.jpg","images/CR035/05.jpg","images/CR035/06.jpg","images/CR035/07.jpg","images/CR035/08.jpg"],
- CR034:["images/CR034/1.jpg","images/CR034/2.jpg","images/CR034/3.jpg","images/CR034/4.jpg","images/CR034/5.jpg","images/CR034/6.jpg","images/CR034/7.jpg","images/CR034/8.jpg"],
+ CR034:["images/CR034/1.jpg","images/CR034/2.jpg","images/CR034/3.jpg","images/CR034/4.jpg","images/CR034/5.jpg","images/CR034/6.jpg","images/CR034/7.jpg","images/CR034/8.jpg","images/CR138/wiring.jpg"],
  CR031:["images/CR031/01.jpeg","images/CR031/02.avif","images/CR031/03.avif","images/CR031/04.avif","images/CR031/05.avif","images/CR031/06.avif","images/CR031/07.avif","images/CR031/08.avif"],
  CR006:["images/CR006/01.png","images/CR006/02.jpg","images/CR006/03.jpg","images/CR006/04.jpg","images/CR006/05.jpg","images/CR006/06.jpg","images/CR006/07.jpg","images/CR006/08.jpg"],
  CR007:["images/CR007/01.png","images/CR007/02.jpg","images/CR007/03.jpg","images/CR007/04.jpg","images/CR007/05.jpg","images/CR007/06.jpg","images/CR007/07.jpg","images/CR007/3.jpg"],
