@@ -173,6 +173,57 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 </dialog>
 <script>
 const stock=[
+["Honda","Pilot",2002,2005,"9\"","4CORE",150,"CR139","frame",[],""],
+["Honda","Pilot",2006,2008,"9.7\"","4CORE",150,"CR140","frame",[],""],
+["Honda","HR-V",2013,2021,"9\"","4CORE",150,"CR141","frame",[],"CANBUS"],
+["Honda","Odyssey",2005,2010,"10\"","4CORE",150,"CR142","frame",[],""],
+["Hyundai","Accent",2006,2011,"9\"","4CORE",150,"CR143","frame",[],""],
+["Hyundai","Accent",2010,2014,"9\"","4CORE",150,"CR144","frame",[],""],
+["Hyundai","Sonata NF",2004,2008,"9.7\"","4CORE",150,"CR145","frame",[],""],
+["Hyundai","Sonata",2009,2009,"9.7\"","4CORE",150,"CR146","frame",[],""],
+["Hyundai","Sonata",2010,2015,"9.7\"","4CORE",150,"CR147","frame",[],""],
+["Hyundai","Sonata",2016,2019,"9.7\"","4CORE",150,"CR148","frame",[],""],
+["Hyundai","Tucson",2015,2018,"9.7\"","4CORE",150,"CR149","frame",[],""],
+["Kia","Rio",2012,2014,"9\"","4CORE",150,"CR150","frame",[],""],
+["Kia","Rio",2015,2017,"9\"","4CORE",150,"CR151","frame",[],""],
+["Kia","Soul",2010,2013,"9.7\"","4CORE",150,"CR152","frame",[],""],
+["Kia","Soul",2014,2019,"9\"","4CORE",150,"CR153","frame",[],""],
+["Kia","Optima",2011,2015,"9.7\"","4CORE",150,"CR154","frame",[],""],
+["Kia","Sorento",2009,2012,"10\"","4CORE",150,"CR155","frame",[],""],
+["Toyota","Corolla EX",2005,2012,"9.7\"","4CORE",150,"CR156","frame",[],""],
+["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
+["Toyota","Highlander",2008,2014,"10\"","4CORE",150,"CR158","frame",[],""],
+["Toyota","Highlander",2015,2019,"10\"","4CORE",150,"CR159","frame",[],""],
+["Toyota","Sienna",2004,2010,"9.7\"","4CORE",150,"CR160","frame",[],""],
+["Toyota","Matrix",2009,2014,"9\"","4CORE",150,"CR161","frame",[],""],
+["Toyota","FJ Cruiser",2007,2018,"9.7\"","4CORE",150,"CR162","frame",[],""],
+["Nissan","Bluebird",2013,2018,"10\"","4CORE",150,"CR163","frame",[],""],
+["Nissan","Teana",2008,2013,"10\"","4CORE",150,"CR164","frame",[],"CANBUS"],
+["Nissan","X-Trail",2014,2020,"9\"","4CORE",150,"CR165","frame",[],"CANBUS"],
+["Mazda","2",2007,2014,"9\"","4CORE",150,"CR166","frame",[],""],
+["Mazda","6",2004,2015,"9\"","4CORE",150,"CR167","frame",[],""],
+["Ford","Focus Mk3",2011,2019,"9\"","4CORE",150,"CR168","frame",[],"CANBUS"],
+["Ford","Edge",2015,2018,"9\"","4CORE",150,"CR169","frame",[],"CANBUS"],
+["Mitsubishi","Lancer EVO X",2008,2017,"9.7\"","4CORE",150,"CR170","frame",[],"with cable"],
+["Subaru","Impreza / WRX",2002,2007,"9\"","4CORE",150,"CR171","frame",[],"with cable"],
+["Subaru","Forester III",2007,2013,"9\"","4CORE",150,"CR172","frame",[],"with cable"],
+["BMW","3 Series E90 / E91 / E92 / E93",2005,2013,"9\"","4CORE",150,"CR173","frame",[],"with cable+CANBUS"],
+["Jeep","Grand Cherokee",2004,2007,"10\"","4CORE",150,"CR174","frame",[],"with cable+CANBUS"],
+["Jeep","Cherokee",2014,2018,"9.7\"","4CORE",150,"CR175","frame",[],"with cable+CANBUS"],
+["Jeep","Grand Cherokee",2014,2022,"9.7\"","4CORE",150,"CR176","frame",[],"with cable+CANBUS"],
+["Jeep","Compass / Patriot",2011,2017,"10\"","4CORE",150,"CR177","frame",[],"with cable+CANBUS"],
+["Chevrolet","Cruze J300",2009,2014,"9\"","4CORE",150,"CR178","frame",[],"with cable+CANBUS"],
+["Chevrolet","Equinox",2010,2017,"10\"","4CORE",150,"CR179","frame",[],"with cable+CANBUS"],
+["Chevrolet","Malibu",2008,2015,"9\"","4CORE",150,"CR180","frame",[],"with cable+CANBUS"],
+["Chevrolet","Silverado",2014,2018,"10\"","4CORE",150,"CR181","frame",[],"with cable+CANBUS"],
+["Chevrolet","Silverado",2007,2014,"10\"","4CORE",150,"CR182","frame",[],"with cable+CANBUS"],
+["Dodge","Grand Caravan",2011,2020,"9.7\"","4CORE",150,"CR183","frame",[],"with cable+CANBUS"],
+["Chrysler","Grand Voyager",2001,2007,"10\"","4CORE",150,"CR184","frame",[],"with cable+CANBUS"],
+["Dodge","Ram 1500 / 2500 / 3500",2002,2005,"9\"","4CORE",150,"CR185","frame",[],"with cable+CANBUS"],
+["Dodge","Ram 1500 / 2500 / 3500",2013,2019,"9.7\"","4CORE",150,"CR186","frame",[],"with cable+CANBUS"],
+["GMC","Sierra",2014,2018,"10\"","4CORE",150,"CR181","frame",[],"with cable+CANBUS"],
+["GMC","Yukon",2007,2014,"10\"","4CORE",150,"CR182","frame",[],"with cable+CANBUS"],
+
 ["Hyundai","Elantra",2017,2018,"9.7\"","4CORE • 2GB/32GB",180,"CR084R2"],
 ["Hyundai","Genesis Sedan",2009,2014,"9\"","4CORE • 2GB/32GB",170,"CR138"],
 
@@ -815,7 +866,7 @@ function card(x,detail=false){
  const ramIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="12" rx="2"/><path d="M5 17v3m4-3v3m6-3v3m4-3v3M6 9v4m4-4v4m4-4v4m4-4v4"/></svg>';
  const cpuBadge=cpu?'<div class="memory-spec">'+chip+'<strong>'+cpu[0].replace(/\s+/g,'')+'</strong><span>CPU</span></div>':'';
  const memoryBadges=memory?'<div class="memory-specs">'+cpuBadge+'<div class="memory-spec">'+ramIcon+'<strong>'+memory[1]+'GB</strong><span>RAM</span></div><div class="memory-spec">'+disk+'<strong>'+memory[2]+'GB</strong><span>Storage</span></div></div>':'';
- const specs=cpu?remaining.replace(cpu[0],'').replace(/^[\s•·]+|[\s•·]+$/g,''):remaining;
+ const specs=x[8]==='frame'?'4-core · Assembled to order'+(x[10]?' · '+x[10]:'')+'<p>Supplier year range. Send a dashboard photo to confirm fit.</p>':cpu?remaining.replace(cpu[0],'').replace(/^[\s•·]+|[\s•·]+$/g,''):remaining;
  const compatibility=detail===true&&x[7]==="CR121"?'<p class="fitment-note"><strong>Eonon VWX6S-PRO:</strong> Android 13, wired and wireless Apple CarPlay / Android Auto, Bluetooth 5.1 and built-in DSP. Confirm your original dashboard and connections before ordering. Retaining a factory backup camera requires the Eonon A501 decoder box (not included).</p>':detail===true&&x[7]==="CR118"?'<p class="fitment-note"><strong>Fitment:</strong> Compare your original radio and dashboard with the compatibility photo before ordering. The factory navigation screen configuration shown as incompatible is not supported.</p>':detail===true&&(x[7]==="CR070"||x[7]==="CR119")?'<p class="fitment-note"><strong>Fitment:</strong> Original rear-view cameras and rear headrest entertainment screens may not be compatible. Confirm your factory radio and connections before ordering.</p>':detail===true&&x[7]==="CR069"?'<p class="fitment-note"><strong>JBL amplifier systems:</strong> An additional compatible wiring harness with protocol box is required and is not included. Confirm your original radio and connections before ordering.</p>':detail===true&&x[7]==="CR027"?'<p class="fitment-note"><strong>Fitment:</strong> For vehicles without a factory amplifier (AMP) only. Confirm the shape and size of your original radio and center console before ordering; not all dashboard styles are compatible. Contact us if unsure.</p>':detail===true&&x[7]==="CR011"&&x[1]==="Corolla"?'<p>Does not fit Corolla E12 (2000–2006).</p>':"";
  const codes=x[7]||"";
  const priced=typeof x[6]==='number' && isFinite(x[6]);
@@ -827,15 +878,15 @@ function card(x,detail=false){
  const button=sold?'<span class="sold-label">SOLD</span>':priced?'<button class="add-cart" data-key="'+key+'" onclick="addProduct(this.dataset.key)">🛒 &nbsp; Add to Cart</button>':'';
  const name=x[0]+' '+x[1];
  const detailPath=encodeURIComponent(codes)+(stock.filter(item=>item[7]===codes).length>1?'/'+encodeURIComponent(name):'');
- const title=productImages[codes]?'<a class="product-name" href="#product/'+detailPath+'"><b>'+name+'</b></a>':'<b>'+name+'</b>';
+ const title=(productImages[codes]||x[8]==='frame')?'<a class="product-name" href="#product/'+detailPath+'"><b>'+name+'</b></a>':'<b>'+name+'</b>';
  const photo=detail!==true && productImages[codes]?'<a class="card-photo" href="#product/'+detailPath+'" aria-label="View '+name+' photos"><img src="'+productImages[codes][0]+'" alt="'+name+'" loading="lazy" decoding="async"></a>':'';
- return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+x[2]+'–'+x[3]+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div></div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
+ return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+(x[2]===x[3]?x[2]:x[2]+'–'+x[3])+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div></div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
 }
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
  const path=productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
- const url='https://isc-carplay.ca'+path;
+ const url='https://isc-carplay.ca'+path+(x[8]==='frame'?'/'+encodeURIComponent(x[0]+' '+x[1]):'');
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
   try{await navigator.share({title,url});return;}catch(error){if(error.name==='AbortError')return;}
@@ -1028,7 +1079,7 @@ function routeProduct(){
   return;
  }
  const [code,vehicle]=location.hash.slice(prefix.length).split('/');
- const item=stock.find(x=>(encodeURIComponent(x[7])===code || x[7].split(' / ').some(c=>encodeURIComponent(c)===code)) && productImages[x[7]] && (!vehicle||encodeURIComponent(x[0]+' '+x[1])===vehicle));
+ const item=stock.find(x=>(encodeURIComponent(x[7])===code || x[7].split(' / ').some(c=>encodeURIComponent(c)===code)) && (productImages[x[7]]||x[8]==='frame') && (!vehicle||encodeURIComponent(x[0]+' '+x[1])===vehicle));
  if(!item){history.replaceState(null,'','#brands');showPage('brands');return;}
  document.querySelector('#brandsPage').style.display='none';
  document.querySelector('#servicesPage').style.display='none';
