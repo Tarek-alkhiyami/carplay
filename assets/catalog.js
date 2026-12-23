@@ -16,7 +16,7 @@ const stock=[
 ["Kia","Rio",2015,2017,"9\"","4CORE",150,"CR151","frame",[],""],
 ["Kia","Soul",2010,2013,"9.7\"","4CORE",150,"CR152","frame",[],""],
 ["Kia","Soul",2014,2019,"9\"","4CORE",150,"CR153","frame",[],""],
-["Kia","Optima",2011,2015,"9.7\"","4CORE",150,"CR154","frame",[],""],
+["Kia","Optima",2011,2015,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Fits only the dashboard marked in green in photo 3. Check yours before ordering.",165,"CR154"],
 ["Kia","Sorento",2009,2012,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Does not fit three-dial climate controls. A large factory colour screen or factory amplifier requires an extra CANBUS decoder for audio. See photo 3.",180,"CR155"],
 ["Toyota","Corolla EX",2005,2012,"9.7\"","4CORE",150,"CR156","frame",[],""],
 ["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR154":["images/CR154/01.png","images/CR154/02.jpg","images/CR154/03.jpg","images/CR154/04.jpg","images/CR154/05.jpg","images/CR154/06.jpg"],
  "CR149":["images/CR149/01.png","images/CR149/02.png","images/CR149/03.png","images/CR149/04.png","images/CR149/05.png","images/CR149/06.png","images/CR149/07.png"],
  "CR148":["images/CR148/01.jpg","images/CR148/02.jpg","images/CR148/03.jpg","images/CR148/04.jpg"],
  "CR147":["images/CR147/01.png","images/CR147/02.jpg","images/CR147/03.jpg","images/CR147/04.jpg","images/CR147/05.jpg","images/CR147/06.jpg"],
@@ -727,7 +728,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
