@@ -464,6 +464,8 @@ function opt(el,v){el.add(new Option(v,v))}
 for(let y=new Date().getFullYear()+1;y>=1995;y--)opt(Y,y);
 allBrands.forEach(x=>opt(M,x));
 const brandLogos={
+ "Mitsubishi":"images/brands/mitsubishi.svg",
+ "Subaru":"images/brands/subaru.png",
  "Mini":"images/brands/mini.png",
  "Lincoln":"images/brands/lincoln.svg",
  "Mercury":"https://raw.githubusercontent.com/vehiclespecs/brand-logos/main/mercury-logo.png",
