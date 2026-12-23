@@ -39,7 +39,7 @@ const stock=[
 ["Jeep","Grand Cherokee",2004,2007,"10\"","4CORE",150,"CR174","frame",[],"with cable+CANBUS"],
 ["Jeep","Cherokee",2014,2018,"9.7\"","4CORE",150,"CR175","frame",[],"with cable+CANBUS"],
 ["Jeep","Grand Cherokee",2014,2022,"9.7\"","4CORE",150,"CR176","frame",[],"with cable+CANBUS"],
-["Jeep","Compass / Patriot",2011,2017,"10\"","4CORE",150,"CR177","frame",[],"with cable+CANBUS"],
+["Jeep","Compass / Patriot",2010,2016,"10.1\"","4CORE • 4GB/64GB • Android 15 · Cable and CANBUS included · Assembled to order. Requires round centre vents. Compare your dashboard with photo 2 before ordering.",150,"CR177"],
 ["Chevrolet","Cruze J300",2009,2014,"9\"","4CORE",150,"CR178","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Equinox",2010,2017,"10\"","4CORE",150,"CR179","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Malibu",2008,2015,"9\"","4CORE",150,"CR180","frame",[],"with cable+CANBUS"],
@@ -503,6 +503,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ "CR177":["images/CR177/01.jpg","images/CR177/02.jpg","images/CR177/03.jpg","images/CR177/04.jpg","images/CR177/05.jpg","images/CR177/06.jpg","images/CR177/07.jpg","images/CR177/08.jpg"],
  "CR159":["images/CR159/01.jpg","images/CR159/02.jpg","images/CR159/03.jpg","images/CR159/04.jpg","images/CR159/05.jpg","images/CR159/06.jpg","images/CR159/07.jpg","images/CR159/08.jpg"],
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
@@ -720,7 +721,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=['CR140','CR142','CR155','CR158','CR159'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=['CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
