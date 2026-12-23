@@ -7,7 +7,7 @@ const stock=[
 ["Honda","Odyssey",2005,2010,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Not compatible with the large factory screen. See photo 3.",140,"CR142"],
 ["Hyundai","Accent",2006,2011,"9\"","4CORE",150,"CR143","frame",[],""],
 ["Hyundai","Accent",2010,2014,"9\"","4CORE",150,"CR144","frame",[],""],
-["Hyundai","Santa Fe",2004,2008,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Compare your dashboard and connectors with photo 3 before ordering.",165,"CR145"],
+["Hyundai","Sonata NF",2004,2008,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Compare your dashboard and connectors with photo 3 before ordering.",165,"CR145"],
 ["Hyundai","Sonata",2009,2009,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Compare your dashboard with photo 3 before ordering.",165,"CR146"],
 ["Hyundai","Sonata",2010,2015,"9.7\"","4CORE • 2GB/64GB • Assembled to order. Confirm dashboard fit. A factory amplifier or camera may require a separate ISO harness with CANBUS.",170,"CR147"],
 ["Hyundai","Sonata",2016,2019,"9.7\"","4CORE",150,"CR148","frame",[],""],
