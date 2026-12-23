@@ -503,7 +503,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
- "CR181":["images/CR181/01.jpg","images/CR181/02.jpg","images/CR181/03.jpg","images/CR181/05.jpg","images/CR181/07.jpg","images/CR181/08.jpg"],
+ "CR181":["images/CR181/01.jpg","images/CR181/02.jpg","images/CR181/03.jpg","images/CR181/05.jpg","images/CR181/07.jpg","images/CR181/08.jpg","images/CR181/04.jpg"],
  "CR177":["images/CR177/01.jpg","images/CR177/02.jpg","images/CR177/03.jpg","images/CR177/04.jpg","images/CR177/05.jpg","images/CR177/06.jpg","images/CR177/07.jpg","images/CR177/08.jpg"],
  "CR159":["images/CR159/01.jpg","images/CR159/02.jpg","images/CR159/03.jpg","images/CR159/04.jpg","images/CR159/05.jpg","images/CR159/06.jpg","images/CR159/07.jpg","images/CR159/08.jpg"],
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
