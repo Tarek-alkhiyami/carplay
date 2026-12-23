@@ -8,7 +8,7 @@ const stock=[
 ["Hyundai","Accent",2006,2011,"9\"","4CORE",150,"CR143","frame",[],""],
 ["Hyundai","Accent",2010,2014,"9\"","4CORE",150,"CR144","frame",[],""],
 ["Hyundai","Sonata NF",2004,2008,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Compare your dashboard and connectors with photo 3 before ordering.",165,"CR145"],
-["Hyundai","Sonata",2009,2009,"9.7\"","4CORE",150,"CR146","frame",[],""],
+["Hyundai","Sonata",2009,2009,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Compare your dashboard with photo 3 before ordering.",165,"CR146"],
 ["Hyundai","Sonata",2010,2015,"9.7\"","4CORE",150,"CR147","frame",[],""],
 ["Hyundai","Sonata",2016,2019,"9.7\"","4CORE",150,"CR148","frame",[],""],
 ["Hyundai","Tucson",2015,2018,"9.7\"","4CORE",150,"CR149","frame",[],""],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR146":["images/CR146/01.png","images/CR146/02.png","images/CR146/03.jpg"],
  "CR145":["images/CR145/01.png","images/CR145/02.png","images/CR145/03.jpg"],
  "CR140":["images/CR140/01.png","images/CR140/02.jpg","images/CR140/03.jpg","images/CR140/04.jpg","images/CR140/05.jpg","images/CR140/06.jpg"],
  "CR084R2":["images/CR084/01.jpg","images/CR084/02.png","images/CR084/03.png","images/CR084/04.jpg","images/CR084/05.jpg","images/CR084/06.jpg","images/CR084/07.jpg","images/CR084/08.jpg"],
@@ -723,7 +724,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
