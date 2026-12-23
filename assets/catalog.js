@@ -21,7 +21,7 @@ const stock=[
 ["Toyota","Corolla EX",2005,2012,"9.7\"","4CORE",150,"CR156","frame",[],""],
 ["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
 ["Toyota","Highlander",2008,2014,"10.1\"","4CORE • 4GB/64GB • Assembled to order. For 2014 models, send a dashboard photo to confirm fit before ordering. Photo 2 covers 2008–2013 only. Factory JBL audio requires an extra harness.",175,"CR158"],
-["Toyota","Highlander",2015,2019,"10\"","4CORE",150,"CR159","frame",[],""],
+["Toyota","Highlander",2014,2019,"10.1\"","4CORE • 4GB/64GB • Android 13 · Wi-Fi 6 · Bluetooth 5.4 · Assembled to order. For 2014 models, compare your dashboard with photo 3 and confirm fit before ordering.",150,"CR159"],
 ["Toyota","Sienna",2004,2010,"9.7\"","4CORE",150,"CR160","frame",[],""],
 ["Toyota","Matrix",2009,2014,"9\"","4CORE",150,"CR161","frame",[],""],
 ["Toyota","FJ Cruiser",2007,2018,"9.7\"","4CORE",150,"CR162","frame",[],""],
@@ -503,6 +503,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ "CR159":["images/CR159/01.jpg","images/CR159/02.jpg","images/CR159/03.jpg","images/CR159/04.jpg","images/CR159/05.jpg","images/CR159/06.jpg","images/CR159/07.jpg","images/CR159/08.jpg"],
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
@@ -719,7 +720,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=['CR140','CR142','CR155','CR158'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=['CR140','CR142','CR155','CR158','CR159'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
