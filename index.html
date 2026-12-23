@@ -189,7 +189,7 @@ const stock=[
 ["Kia","Soul",2010,2013,"9.7\"","4CORE",150,"CR152","frame",[],""],
 ["Kia","Soul",2014,2019,"9\"","4CORE",150,"CR153","frame",[],""],
 ["Kia","Optima",2011,2015,"9.7\"","4CORE",150,"CR154","frame",[],""],
-["Kia","Sorento",2009,2012,"10\"","4CORE",150,"CR155","frame",[],""],
+["Kia","Sorento",2009,2012,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Does not fit three-dial climate controls. A large factory colour screen or factory amplifier requires an extra CANBUS decoder for audio. See photo 3.",180,"CR155"],
 ["Toyota","Corolla EX",2005,2012,"9.7\"","4CORE",150,"CR156","frame",[],""],
 ["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
 ["Toyota","Highlander",2008,2014,"10\"","4CORE",150,"CR158","frame",[],""],
@@ -675,6 +675,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
  "CR140":["images/CR140/01.png","images/CR140/02.jpg","images/CR140/03.jpg","images/CR140/04.jpg","images/CR140/05.jpg","images/CR140/06.jpg"],
  "CR084R2":["images/CR084/01.jpg","images/CR084/02.png","images/CR084/03.png","images/CR084/04.jpg","images/CR084/05.jpg","images/CR084/06.jpg","images/CR084/07.jpg","images/CR084/08.jpg"],
@@ -889,7 +890,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=['CR140','CR142'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=['CR140','CR142','CR155'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path+(x[8]==='frame'?'/'+encodeURIComponent(x[0]+' '+x[1]):'');
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
