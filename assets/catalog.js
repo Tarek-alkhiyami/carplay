@@ -22,7 +22,7 @@ const stock=[
 ["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
 ["Toyota","Highlander",2008,2013,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Check dashboard fit in photo 2. Factory JBL audio requires an extra harness.",175,"CR158"],
 ["Toyota","Highlander",2014,2019,"10.1\"","4CORE • 4GB/64GB • Android 13 · Wi-Fi 6 · Bluetooth 5.4 · Assembled to order. For 2014 models, compare your dashboard with photo 3 and confirm fit before ordering.",150,"CR159"],
-["Toyota","Sienna",2004,2010,"9.7\"","4CORE",150,"CR160","frame",[],""],
+["Toyota","Sienna",2004,2010,"9.7\"","4CORE • 2GB/32GB • Assembled to order. If your radio has a JBL logo (photo 5), contact us before ordering. A separate harness with a CANBUS box is required.",165,"CR160"],
 ["Toyota","Matrix",2009,2014,"9\"","4CORE",150,"CR161","frame",[],""],
 ["Toyota","FJ Cruiser",2007,2018,"9.7\"","4CORE",150,"CR162","frame",[],""],
 ["Nissan","Bluebird",2013,2018,"10\"","4CORE",150,"CR163","frame",[],""],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR160":["images/CR160/01.webp","images/CR160/02.webp","images/CR160/03.webp","images/CR160/04.webp","images/CR160/05.webp","images/CR160/06.webp","images/CR160/07.webp","images/CR160/08.webp"],
  "CR154":["images/CR154/01.png","images/CR154/02.jpg","images/CR154/03.jpg","images/CR154/04.jpg","images/CR154/05.jpg","images/CR154/06.jpg"],
  "CR149":["images/CR149/01.png","images/CR149/02.png","images/CR149/03.png","images/CR149/04.png","images/CR149/05.png","images/CR149/06.png","images/CR149/07.png"],
  "CR148":["images/CR148/01.jpg","images/CR148/02.jpg","images/CR148/03.jpg","images/CR148/04.jpg"],
@@ -728,7 +729,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
