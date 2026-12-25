@@ -816,6 +816,46 @@ const productImages={
  CR027:["images/CR027/01.jpg","images/CR027/02.jpg","images/CR027/03.jpg","images/CR027/04.jpg","images/CR027/05.jpg","images/CR027/06.jpg","images/CR027/07.jpg","images/CR027/08.jpg"],
  CR019:['images/CR019/01.png','images/CR019/02.avif','images/CR019/03.avif','images/CR019/04.avif','images/CR019/05.avif','images/CR019/06.avif','images/CR019/07.avif','images/CR019/08.avif']
 };
+const framePreviews={
+ "CR139": "/images/frames/CR139.png",
+ "CR141": "/images/frames/CR141.png",
+ "CR143": "/images/frames/CR143.jpg",
+ "CR144": "/images/frames/CR144.png",
+ "CR150": "/images/frames/CR150.png",
+ "CR151": "/images/frames/CR151.jpg",
+ "CR152": "/images/frames/CR152.jpg",
+ "CR153": "/images/frames/CR153.jpg",
+ "CR156": "/images/frames/CR156.png",
+ "CR157": "/images/frames/CR157.png",
+ "CR161": "/images/frames/CR161.png",
+ "CR162": "/images/frames/CR162.jpg",
+ "CR163": "/images/frames/CR163.png",
+ "CR164": "/images/frames/CR164.jpg",
+ "CR165": "/images/frames/CR165.png",
+ "CR166": "/images/frames/CR166.jpg",
+ "CR167": "/images/frames/CR167.png",
+ "CR168": "/images/frames/CR168.jpg",
+ "CR169": "/images/frames/CR169.jpg",
+ "CR170": "/images/frames/CR170.png",
+ "CR171": "/images/frames/CR171.png",
+ "CR172": "/images/frames/CR172.png",
+ "CR173": "/images/frames/CR173.png",
+ "CR174": "/images/frames/CR174.png",
+ "CR175": "/images/frames/CR175.png",
+ "CR176": "/images/frames/CR176.png",
+ "CR178": "/images/frames/CR178.png",
+ "CR179": "/images/frames/CR179.png",
+ "CR180": "/images/frames/CR180.png",
+ "CR182": "/images/frames/CR182.png",
+ "CR183": "/images/frames/CR183.png",
+ "CR184": "/images/frames/CR184.png",
+ "CR185": "/images/frames/CR185.png",
+ "CR186": "/images/frames/CR186.png"
+};
+for(const row of stock){
+ const sku=row[7];
+ if(row[8]==='frame' && framePreviews[sku] && !productImages[sku]?.length) productImages[sku]=[framePreviews[sku]];
+}
 function productGallery(code,item){
  const images=productImages[code];
  if(!images)return '';
@@ -896,12 +936,12 @@ function card(x,detail=false){
  const detailPath=encodeURIComponent(codes)+(stock.filter(item=>item[7]===codes).length>1?'/'+encodeURIComponent(name):'');
  const title=(productImages[codes]||x[8]==='frame')?'<a class="product-name" href="#product/'+detailPath+'"><b>'+name+'</b></a>':'<b>'+name+'</b>';
  const photo=detail!==true && productImages[codes]?'<a class="card-photo" href="#product/'+detailPath+'" aria-label="View '+name+' photos"><img src="'+productImages[codes][0]+'" alt="'+name+'" loading="lazy" decoding="async"></a>':'';
- return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+(x[2]===x[3]?x[2]:x[2]+'–'+x[3])+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div></div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
+ return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+(x[2]===x[3]?x[2]:x[2]+'–'+x[3])+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div>'+(framePreviews[codes] && productImages[codes]?.[0]===framePreviews[codes]?'<div style="font-size:13px;color:#80500b;margin-top:4px">Frame only · Screen photos coming soon</div>':'')+'</div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
 }
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path+(x[8]==='frame'?'/'+encodeURIComponent(x[0]+' '+x[1]):'');
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
