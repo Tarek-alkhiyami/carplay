@@ -14,7 +14,7 @@ const stock=[
 ["Hyundai","Tucson",2015,2018,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Confirm dashboard fit. Optional features and accessories shown vary by version.",170,"CR149"],
 ["Kia","Rio",2012,2014,"9\"","4CORE",150,"CR150","frame",[],""],
 ["Kia","Rio",2015,2017,"9\"","4CORE",150,"CR151","frame",[],""],
-["Kia","Soul",2010,2013,"9.7\"","4CORE",150,"CR152","frame",[],""],
+["Kia","Soul",2010,2013,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Send a dashboard photo to confirm fit before ordering. The 360° camera is optional. The 4G antenna shown is for the 8-core version only.",180,"CR152"],
 ["Kia","Soul",2014,2019,"9\"","4CORE",150,"CR153","frame",[],""],
 ["Kia","Optima",2011,2015,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Fits only the dashboard marked in green in photo 3. Check yours before ordering.",165,"CR154"],
 ["Kia","Sorento",2009,2012,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Does not fit three-dial climate controls. A large factory colour screen or factory amplifier requires an extra CANBUS decoder for audio. See photo 3.",180,"CR155"],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR152":["images/CR152/01.jpg","images/CR152/02.jpg","images/CR152/04.jpg","images/CR152/05.jpg","images/CR152/06.jpg"],
  "CR160":["images/CR160/01.webp","images/CR160/02.webp","images/CR160/03.webp","images/CR160/04.webp","images/CR160/05.webp","images/CR160/06.webp","images/CR160/07.webp","images/CR160/08.webp"],
  "CR154":["images/CR154/01.png","images/CR154/02.jpg","images/CR154/03.jpg","images/CR154/04.jpg","images/CR154/05.jpg","images/CR154/06.jpg"],
  "CR149":["images/CR149/01.png","images/CR149/02.png","images/CR149/03.png","images/CR149/04.png","images/CR149/05.png","images/CR149/06.png","images/CR149/07.png"],
@@ -651,7 +652,7 @@ const framePreviews={
  "CR144": "/images/frames/CR144.png",
  "CR150": "/images/frames/CR150.png",
  "CR151": "/images/frames/CR151.jpg",
- "CR152": "/images/frames/CR152.jpg",
+
  "CR153": "/images/frames/CR153.jpg",
  "CR156": "/images/frames/CR156.png",
  "CR157": "/images/frames/CR157.png",
@@ -769,7 +770,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
