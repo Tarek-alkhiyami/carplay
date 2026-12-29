@@ -25,7 +25,7 @@ const stock=[
 ["Toyota","Sienna",2004,2010,"9.7\"","4CORE • 2GB/32GB • Assembled to order. If your radio has a JBL logo (photo 5), contact us before ordering. A separate harness with a CANBUS box is required.",165,"CR160"],
 ["Toyota","Matrix",2009,2014,"9\"","4CORE",150,"CR161","frame",[],""],
 ["Toyota","FJ Cruiser",2007,2018,"9.7\"","4CORE • 2GB/64GB • Assembled to order. Compare your dashboard with photos 2 and 3 before ordering.",180,"CR162"],
-["Nissan","Bluebird",2013,2018,"10\"","4CORE • 4GB/64GB • Assembled to order. Compare your dashboard with photo 2.",165,"CR163"],
+["Nissan","Bluebird",2013,2019,"10\"","4CORE • 4GB/64GB • Assembled to order. Compare your dashboard with photo 2. For 2019, send a dashboard photo to confirm fit before ordering.",165,"CR163"],
 ["Nissan","Teana",2008,2013,"10\"","4CORE",150,"CR164","frame",[],"CANBUS"],
 ["Nissan","X-Trail",2014,2020,"9\"","4CORE",150,"CR165","frame",[],"CANBUS"],
 ["Mazda","2",2007,2014,"9\"","4CORE",150,"CR166","frame",[],""],
