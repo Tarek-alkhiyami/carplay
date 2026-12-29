@@ -45,7 +45,7 @@ const stock=[
 ["Chevrolet","Malibu",2008,2015,"9\"","4CORE",150,"CR180","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Silverado",2014,2018,"10.1\"","4CORE • 4GB/64GB • Cable and CANBUS included. Factory Bose systems with the two-wire connector shown in photo 5 require a separate decoder.",170,"CR181"],
 ["Chevrolet","Silverado",2007,2014,"10\"","4CORE",150,"CR182","frame",[],"with cable+CANBUS"],
-["Dodge","Grand Caravan",2011,2020,"9.7\"","4CORE",150,"CR183","frame",[],"with cable+CANBUS"],
+["Dodge","Grand Caravan",2011,2020,"9.7\"","4CORE • 2GB/32GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering. OBD2, TPMS, DAB stick and headrest monitor shown in photo 6 are sold separately.",170,"CR183"],
 ["Chrysler","Grand Voyager",2001,2007,"10\"","4CORE",150,"CR184","frame",[],"with cable+CANBUS"],
 ["Dodge","Ram 1500 / 2500 / 3500",2002,2005,"9\"","4CORE",150,"CR185","frame",[],"with cable+CANBUS"],
 ["Dodge","Ram 1500 / 2500 / 3500",2013,2019,"9.7\"","4CORE",150,"CR186","frame",[],"with cable+CANBUS"],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR183":["images/CR183/01.webp","images/CR183/02.webp","images/CR183/03.webp","images/CR183/04.webp","images/CR183/05.webp","images/CR183/06.webp","images/CR183/07.webp","images/CR183/08.webp"],
  "CR176":["images/CR176/01.png","images/CR176/02.png","images/CR176/03.png","images/CR176/04.png"],
  "CR175":["images/CR175/01.png","images/CR175/02.avif","images/CR175/03.avif","images/CR175/04.avif","images/CR175/05.avif","images/CR175/06.avif","images/CR175/07.avif","images/CR175/08.avif"],
  "CR170":["images/CR170/01.jpg","images/CR170/02.jpg","images/CR170/03.jpg","images/CR170/04.jpg","images/CR170/05.jpg","images/CR170/06.jpg"],
@@ -681,7 +682,7 @@ const framePreviews={
  "CR179": "/images/frames/CR179.png",
  "CR180": "/images/frames/CR180.png",
  "CR182": "/images/frames/CR182.png",
- "CR183": "/images/frames/CR183.png",
+
  "CR184": "/images/frames/CR184.png",
  "CR185": "/images/frames/CR185.png",
  "CR186": "/images/frames/CR186.png"
@@ -775,7 +776,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
