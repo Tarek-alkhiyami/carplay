@@ -41,7 +41,7 @@ const stock=[
 ["Jeep","Grand Cherokee",2014,2022,"9.7\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Compare your dashboard with the installation photos before ordering.",175,"CR176"],
 ["Jeep","Compass / Patriot",2010,2016,"10.1\"","4CORE • 4GB/64GB • Android 15 · Cable and CANBUS included · Assembled to order. Requires round centre vents. Compare your dashboard with photo 2 before ordering.",150,"CR177"],
 ["Chevrolet","Cruze J300",2009,2014,"9\"","4CORE",150,"CR178","frame",[],"with cable+CANBUS"],
-["Chevrolet","Equinox",2010,2017,"10\"","4CORE",150,"CR179","frame",[],"with cable+CANBUS"],
+["Chevrolet","Equinox",2010,2017,"10\"","4CORE",220,"CR179","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Malibu",2008,2015,"9\"","4CORE",150,"CR180","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Silverado",2014,2018,"10.1\"","4CORE • 4GB/64GB • Cable and CANBUS included. Factory Bose systems with the two-wire connector shown in photo 5 require a separate decoder.",170,"CR181"],
 ["Chevrolet","Silverado",2007,2014,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",220,"CR182"],
@@ -503,6 +503,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ "CR179":["images/CR028/01.png","images/CR028/02.avif","images/CR028/03.avif","images/CR028/04.avif","images/CR028/05.avif","images/CR028/06.avif","images/CR028/07.avif","images/CR028/08.avif"],
  "CR182":["images/CR028/01.png","images/CR028/02.avif","images/CR028/03.avif","images/CR028/04.avif","images/CR028/05.avif","images/CR028/06.avif","images/CR028/07.avif","images/CR028/08.avif"],
  "CR181":["images/CR181/01.jpg","images/CR181/02.jpg","images/CR181/03.jpg","images/CR181/05.jpg","images/CR181/07.jpg","images/CR181/08.jpg","images/CR181/04.jpg"],
  "CR177":["images/CR177/01.jpg","images/CR177/02.jpg","images/CR177/03.jpg","images/CR177/04.jpg","images/CR177/05.jpg","images/CR177/06.jpg","images/CR177/07.jpg","images/CR177/08.jpg"],
@@ -684,7 +685,7 @@ const framePreviews={
 
 
  "CR178": "/images/frames/CR178.png",
- "CR179": "/images/frames/CR179.png",
+
  "CR180": "/images/frames/CR180.png",
 
 
@@ -775,7 +776,7 @@ function card(x,detail=false){
  const detailPath=encodeURIComponent(codes)+(stock.filter(item=>item[7]===codes).length>1?'/'+encodeURIComponent(name):'');
  const title=productImages[codes]?'<a class="product-name" href="#product/'+detailPath+'"><b>'+name+'</b></a>':'<b>'+name+'</b>';
  const photo=detail!==true && productImages[codes]?'<a class="card-photo" href="#product/'+detailPath+'" aria-label="View '+name+' photos"><img src="'+productImages[codes][0]+'" alt="'+name+'" loading="lazy" decoding="async"></a>':'';
- return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+x[2]+'–'+x[3]+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div>'+(framePreviews[codes] && productImages[codes]?.[0]===framePreviews[codes]?'<div style="font-size:13px;color:#80500b;margin-top:4px">Frame only · Screen photos coming soon</div>':'')+'</div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
+ return '<div class="card'+(photo?' card-with-photo':'')+'">'+'<div class="card-heading">'+title+'<div class="card-years">'+x[2]+'–'+x[3]+'</div><div class="card-screen">'+x[4]+' CarPlay Screen</div>'+(codes==='CR179'?'<div class="muted">Reference photos only. Confirm dashboard fit before ordering.</div>':'')+(framePreviews[codes] && productImages[codes]?.[0]===framePreviews[codes]?'<div style="font-size:13px;color:#80500b;margin-top:4px">Frame only · Screen photos coming soon</div>':'')+'</div>'+photo+'<div class="card-info">'+memoryBadges+'<div class="muted cpu-spec">'+specs+'</div><div class="muted"><b>Code:</b> '+codes+'</div>'+availability+'<div class="price">'+price+'</div>'+compatibility+'</div>'+'<div class="product-actions">'+button+'<button type="button" class="share-product" data-key="'+key+'" onclick="shareProduct(this)" aria-label="Share product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Share</span></button></div></div>';
 }
 
 async function shareProduct(button){
