@@ -36,7 +36,7 @@ const stock=[
 ["Subaru","Impreza / WRX",2002,2007,"9\"","4CORE",150,"CR171","frame",[],"with cable"],
 ["Subaru","Forester III",2007,2013,"9\"","4CORE",150,"CR172","frame",[],"with cable"],
 ["BMW","3 Series E90 / E91 / E92 / E93",2005,2013,"9\"","4CORE",150,"CR173","frame",[],"with cable+CANBUS"],
-["Jeep","Grand Cherokee",2004,2007,"10\"","4CORE",150,"CR174","frame",[],"with cable+CANBUS"],
+["Jeep","Grand Cherokee",2004,2007,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",180,"CR174"],
 ["Jeep","Cherokee",2014,2018,"9.7\"","4CORE • 4GB/64GB • Android 13 • Assembled to order with cable and CANBUS. For 2014–2018 only. Match your dashboard to the green Fit example in photo 4.",175,"CR175"],
 ["Jeep","Grand Cherokee",2014,2022,"9.7\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Compare your dashboard with the installation photos before ordering.",175,"CR176"],
 ["Jeep","Compass / Patriot",2010,2016,"10.1\"","4CORE • 4GB/64GB • Android 15 · Cable and CANBUS included · Assembled to order. Requires round centre vents. Compare your dashboard with photo 2 before ordering.",150,"CR177"],
@@ -509,6 +509,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR174":["images/CR174/01.jpg","images/CR174/02.jpg","images/CR174/03.jpg","images/CR174/04.jpg","images/CR174/05.jpg","images/CR174/06.jpg","images/CR174/07.jpg"],
  "CR164":["images/CR164/01.webp","images/CR164/02.webp","images/CR164/04.webp","images/CR164/05.jpg"],
  "CR163":["images/CR163/01.jpg","images/CR163/05.jpg","images/CR163/02.jpg"],
  "CR186":["images/CR186/01.png","images/CR186/02.jpg","images/CR186/03.jpg","images/CR186/04.jpg","images/CR186/05.jpg","images/CR186/06.jpg","images/CR186/07.jpg"],
@@ -678,7 +679,7 @@ const framePreviews={
  "CR171": "/images/frames/CR171.png",
  "CR172": "/images/frames/CR172.png",
  "CR173": "/images/frames/CR173.png",
- "CR174": "/images/frames/CR174.png",
+
 
 
  "CR178": "/images/frames/CR178.png",
@@ -778,7 +779,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
