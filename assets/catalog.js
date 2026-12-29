@@ -44,13 +44,13 @@ const stock=[
 ["Chevrolet","Equinox",2010,2017,"10\"","4CORE",150,"CR179","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Malibu",2008,2015,"9\"","4CORE",150,"CR180","frame",[],"with cable+CANBUS"],
 ["Chevrolet","Silverado",2014,2018,"10.1\"","4CORE • 4GB/64GB • Cable and CANBUS included. Factory Bose systems with the two-wire connector shown in photo 5 require a separate decoder.",170,"CR181"],
-["Chevrolet","Silverado",2007,2014,"10\"","4CORE",150,"CR182","frame",[],"with cable+CANBUS"],
+["Chevrolet","Silverado",2007,2014,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",150,"CR182"],
 ["Dodge","Grand Caravan",2011,2020,"9.7\"","4CORE • 2GB/32GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering. OBD2, TPMS, DAB stick and headrest monitor shown in photo 6 are sold separately.",170,"CR183"],
 ["Chrysler","Grand Voyager",2001,2007,"10\"","4CORE",150,"CR184","frame",[],"with cable+CANBUS"],
 ["Dodge","Ram 1500 / 2500 / 3500",2002,2005,"9\"","4CORE",150,"CR185","frame",[],"with cable+CANBUS"],
 ["Dodge","Ram 1500 / 2500 / 3500",2013,2019,"9.7\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Manual climate controls only. Match your radio to the green check in photo 2. For 2019, send a dashboard photo to confirm fit before ordering.",220,"CR186","sold"],
 ["GMC","Sierra",2014,2018,"10.1\"","4CORE • 4GB/64GB • Cable and CANBUS included. Factory Bose systems with the two-wire connector shown in photo 5 require a separate decoder.",170,"CR181"],
-["GMC","Yukon",2007,2014,"10\"","4CORE",150,"CR182","frame",[],"with cable+CANBUS"],
+["GMC","Yukon",2007,2014,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",150,"CR182"],
 
 ["Hyundai","Elantra",2017,2018,"9.7\"","4CORE • 2GB/32GB",180,"CR084R2"],
 ["Hyundai","Genesis Sedan",2009,2014,"9\"","4CORE • 2GB/32GB",170,"CR138"],
@@ -503,6 +503,7 @@ function loadModels(){D.innerHTML='<option value="">Model</option>';[...new Set(
 function showBrand(b,el){M.value=b;Y.value="";loadModels();document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");R.innerHTML=stock.filter(x=>x[0]===b).sort(availableFirst).map(card).join("");setTimeout(()=>R.scrollIntoView({behavior:"smooth",block:"start"}),50)}
 
 const productImages={
+ "CR182":["images/CR028/01.png","images/CR028/02.avif","images/CR028/03.avif","images/CR028/04.avif","images/CR028/05.avif","images/CR028/06.avif","images/CR028/07.avif","images/CR028/08.avif"],
  "CR181":["images/CR181/01.jpg","images/CR181/02.jpg","images/CR181/03.jpg","images/CR181/05.jpg","images/CR181/07.jpg","images/CR181/08.jpg","images/CR181/04.jpg"],
  "CR177":["images/CR177/01.jpg","images/CR177/02.jpg","images/CR177/03.jpg","images/CR177/04.jpg","images/CR177/05.jpg","images/CR177/06.jpg","images/CR177/07.jpg","images/CR177/08.jpg"],
  "CR159":["images/CR159/01.jpg","images/CR159/02.jpg","images/CR159/03.jpg","images/CR159/04.jpg","images/CR159/05.jpg","images/CR159/06.jpg","images/CR159/07.jpg","images/CR159/08.jpg"],
@@ -685,7 +686,7 @@ const framePreviews={
  "CR178": "/images/frames/CR178.png",
  "CR179": "/images/frames/CR179.png",
  "CR180": "/images/frames/CR180.png",
- "CR182": "/images/frames/CR182.png",
+
 
  "CR184": "/images/frames/CR184.png",
  "CR185": "/images/frames/CR185.png"
@@ -779,7 +780,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):x[7]==='CR181'?'/#product/CR181/'+encodeURIComponent(x[0]+' '+x[1]):['CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
