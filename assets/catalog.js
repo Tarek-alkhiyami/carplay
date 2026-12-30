@@ -30,7 +30,7 @@ const stock=[
 ["Nissan","X-Trail",2014,2020,"9\"","4CORE • 4GB/64GB • Assembled to order with CANBUS. Match your dashboard to the green Fit examples in photo 2. For 2019–2020, send a dashboard photo to confirm fit before ordering.",180,"CR165"],
 ["Nissan","Rogue",2014,2018,"9\"","4CORE • 4GB/64GB • Assembled to order with CANBUS. Match your dashboard to the green Fit examples in photo 2.",180,"CR165"],
 ["Nissan","Qashqai",2014,2018,"9\"","4CORE • 4GB/64GB • Assembled to order with CANBUS. Match your dashboard to the green Fit examples in photo 2.",180,"CR165"],
-["Mazda","2",2007,2014,"9\"","4CORE",150,"CR166","frame",[],""],
+["Mazda","2",2007,2014,"9\"","4CORE • 4GB/64GB • Assembled to order. Match your dashboard to the green checks in photo 2. Let us know if you have a factory amplifier before installation.",130,"CR166"],
 ["Mazda","6",2004,2015,"9\"","4CORE",150,"CR167","frame",[],""],
 ["Ford","Focus Mk3",2011,2019,"9\"","4CORE",150,"CR168","frame",[],"CANBUS"],
 ["Ford","Edge",2015,2018,"9\"","4CORE",150,"CR169","frame",[],"CANBUS"],
@@ -513,6 +513,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR166":["images/CR166/01.jpg","images/CR166/02.jpg","images/CR166/03.jpg","images/CR166/04.jpg","images/CR166/05.jpg","images/CR166/06.jpg","images/CR166/07.jpg","images/CR166/08.jpg"],
  "CR165":["images/CR165/01.jpg","images/CR165/02.jpg","images/CR165/03.jpg","images/CR165/04.jpg","images/CR165/05.jpg","images/CR165/06.jpg","images/CR165/07.jpg"],
  "CR161":["images/CR161/01.jpg","images/CR161/02.jpg","images/CR161/03.jpg","images/CR161/04.jpg","images/CR161/05.jpg","images/CR161/06.jpg","images/CR161/07.jpg","images/CR161/08.jpg"],
  "CR157":["images/CR157/01.jpg","images/CR157/02.jpg","images/CR157/03.jpg","images/CR157/04.jpg","images/CR157/05.jpg","images/CR157/06.jpg"],
@@ -686,7 +687,7 @@ const framePreviews={
 
 
 
- "CR166": "/images/frames/CR166.jpg",
+
  "CR167": "/images/frames/CR167.png",
  "CR168": "/images/frames/CR168.jpg",
  "CR169": "/images/frames/CR169.jpg",
@@ -794,7 +795,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184','CR165'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR161','CR157','CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184','CR165'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR166','CR161','CR157','CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
