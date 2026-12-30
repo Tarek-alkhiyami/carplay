@@ -3,7 +3,7 @@ function productUrl(x){return '/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],
 const stock=[
 ["Honda","Pilot",2002,2005,"9\"","4CORE",150,"CR139","frame",[],""],
 ["Honda","Pilot",2003,2008,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Confirm dashboard fit before ordering.",170,"CR140"],
-["Honda","HR-V",2013,2021,"9\"","4CORE",150,"CR141","frame",[],"CANBUS"],
+["Honda","HR-V",2013,2021,"9\"","4CORE • 4GB/64GB • Assembled to order with CANBUS. Confirm dashboard fit before ordering.",170,"CR141"],
 ["Honda","Odyssey",2005,2010,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Not compatible with the large factory screen. See photo 3.",140,"CR142"],
 ["Hyundai","Accent",2006,2011,"9\"","4CORE",150,"CR143","frame",[],""],
 ["Hyundai","Accent",2010,2014,"9\"","4CORE",150,"CR144","frame",[],""],
@@ -511,6 +511,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR141":["images/CR141/01.jpg","images/CR141/02.jpg","images/CR141/03.jpg","images/CR141/04.jpg","images/CR141/05.jpg","images/CR141/06.jpg","images/CR141/07.jpg","images/CR141/08.jpg"],
  "CR173":["images/CR173/01.jpeg","images/CR173/02.avif","images/CR173/03.jpg","images/CR173/04.jpg","images/CR173/05.jpg","images/CR173/06.jpg","images/CR173/07.jpg","images/CR173/08.jpg","images/CR173/09.jpg"],
  "CR184":["images/CR184/01.avif","images/CR184/02.jpeg","images/CR184/03.jpg","images/CR184/04.avif","images/CR184/05.avif","images/CR184/06.avif","images/CR184/07.avif"],
  "CR174":["images/CR174/01.jpg","images/CR174/02.jpg","images/CR174/03.jpg","images/CR174/04.jpg","images/CR174/05.jpg","images/CR174/06.jpg","images/CR174/07.jpg"],
@@ -661,7 +662,7 @@ const productImages={
 };
 const framePreviews={
  "CR139": "/images/frames/CR139.png",
- "CR141": "/images/frames/CR141.png",
+
  "CR143": "/images/frames/CR143.jpg",
  "CR144": "/images/frames/CR144.png",
  "CR150": "/images/frames/CR150.png",
@@ -783,7 +784,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
