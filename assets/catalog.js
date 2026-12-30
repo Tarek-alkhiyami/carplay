@@ -12,7 +12,7 @@ const stock=[
 ["Hyundai","Sonata",2010,2015,"9.7\"","4CORE • 2GB/64GB • Assembled to order. Confirm dashboard fit. A factory amplifier or camera may require a separate ISO harness with CANBUS.",170,"CR147"],
 ["Hyundai","Sonata",2016,2019,"9.7\"","4CORE • 4GB/64GB • Assembled to order. Compare your dashboard with photo 4. Accessories in photo 3 vary by version.",180,"CR148"],
 ["Hyundai","Tucson",2015,2018,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Confirm dashboard fit. Optional features and accessories shown vary by version.",170,"CR149"],
-["Kia","Rio",2012,2014,"9\"","4CORE",150,"CR150","frame",[],""],
+["Kia","Rio",2012,2014,"9\"","4CORE • 4GB/64GB • Assembled to order. Photo 2 shows four versions. Compare your dashboard and hazard switch with photo 1 before ordering.",150,"CR150"],
 ["Kia","Rio",2015,2017,"9\"","4CORE",150,"CR151","frame",[],""],
 ["Kia","Soul",2008,2013,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Photo 3 shows the 2008–2011 dashboard. Send a dashboard photo to confirm fit before ordering. The 360° camera is optional. The 4G antenna shown is for the 8-core version only.",180,"CR152"],
 ["Kia","Soul",2014,2019,"9\"","4CORE",150,"CR153","frame",[],""],
@@ -511,6 +511,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR150":["images/CR150/01.jpg","images/CR150/02.jpg","images/CR150/03.jpg","images/CR150/04.jpg","images/CR150/05.jpg","images/CR150/06.jpg","images/CR150/07.jpg","images/CR150/08.jpg"],
  "CR144":["images/CR144/01.jpg","images/CR144/02.jpg","images/CR144/03.jpg","images/CR144/04.jpg","images/CR144/05.jpg","images/CR144/06.jpg","images/CR144/07.jpg","images/CR144/08.jpg"],
  "CR143":["images/CR143/01.jpg","images/CR143/02.jpg","images/CR143/03.jpg","images/CR143/04.jpg","images/CR143/05.jpg","images/CR143/06.jpg","images/CR143/07.jpg"],
  "CR141":["images/CR141/01.jpg","images/CR141/02.jpg","images/CR141/03.jpg","images/CR141/04.jpg","images/CR141/05.jpg","images/CR141/06.jpg","images/CR141/07.jpg","images/CR141/08.jpg"],
@@ -667,7 +668,7 @@ const framePreviews={
 
 
 
- "CR150": "/images/frames/CR150.png",
+
  "CR151": "/images/frames/CR151.jpg",
 
  "CR153": "/images/frames/CR153.jpg",
@@ -786,7 +787,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
