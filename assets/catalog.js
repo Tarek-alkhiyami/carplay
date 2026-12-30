@@ -19,7 +19,7 @@ const stock=[
 ["Kia","Optima",2011,2015,"9.7\"","4CORE • 2GB/32GB • Assembled to order. Fits only the dashboard marked in green in photo 3. Check yours before ordering.",165,"CR154"],
 ["Kia","Sorento",2009,2012,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Does not fit three-dial climate controls. A large factory colour screen or factory amplifier requires an extra CANBUS decoder for audio. See photo 3.",180,"CR155"],
 ["Toyota","Corolla EX",2005,2012,"9.7\"","4CORE • 2GB/32GB • Android 13 • Assembled to order. Compare your dashboard with photo 2 before ordering. Only the layouts marked Fit are compatible.",150,"CR156"],
-["Toyota","Yaris",2007,2011,"9\"","4CORE",150,"CR157","frame",[],""],
+["Toyota","Yaris",2007,2011,"9\"","4CORE • 4GB/64GB • Assembled to order. Match your dashboard to the green Fit example in photo 2 before ordering. One-piece dashboard trim may require cutting.",125,"CR157"],
 ["Toyota","Highlander",2008,2013,"10.1\"","4CORE • 4GB/64GB • Assembled to order. Check dashboard fit in photo 2. Factory JBL audio requires an extra harness.",175,"CR158"],
 ["Toyota","Highlander",2014,2019,"10.1\"","4CORE • 4GB/64GB • Android 13 · Wi-Fi 6 · Bluetooth 5.4 · Assembled to order. For 2014 models, compare your dashboard with photo 3 and confirm fit before ordering.",150,"CR159"],
 ["Toyota","Sienna",2004,2010,"9.7\"","4CORE • 2GB/32GB • Assembled to order. If your radio has a JBL logo (photo 5), contact us before ordering. A separate harness with a CANBUS box is required.",165,"CR160"],
@@ -511,6 +511,7 @@ const productImages={
  "CR158":["images/CR158/01.jpg","images/CR158/02.jpg","images/CR158/03.jpg","images/CR158/04.jpg","images/CR158/05.jpg","images/CR158/06.jpg","images/CR158/07.jpg","images/CR158/08.jpg"],
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
+ "CR157":["images/CR157/01.jpg","images/CR157/02.jpg","images/CR157/03.jpg","images/CR157/04.jpg","images/CR157/05.jpg","images/CR157/06.jpg"],
  "CR153":["images/CR153/01.jpg","images/CR153/02.jpg","images/CR153/03.jpg","images/CR153/04.jpg","images/CR153/05.jpg","images/CR153/06.jpg","images/CR153/07.jpg","images/CR153/08.jpg"],
  "CR151":["images/CR151/01.jpg","images/CR151/02.jpg","images/CR151/03.jpg","images/CR151/04.jpg","images/CR151/05.jpg","images/CR151/06.jpg","images/CR151/07.jpg","images/CR151/08.jpg"],
  "CR150":["images/CR150/01.jpg","images/CR150/02.jpg","images/CR150/03.jpg","images/CR150/04.jpg","images/CR150/05.jpg","images/CR150/06.jpg","images/CR150/07.jpg","images/CR150/08.jpg"],
@@ -675,7 +676,7 @@ const framePreviews={
 
 
 
- "CR157": "/images/frames/CR157.png",
+
  "CR161": "/images/frames/CR161.png",
 
 
@@ -789,7 +790,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR157','CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
