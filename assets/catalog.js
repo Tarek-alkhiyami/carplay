@@ -52,7 +52,7 @@ const stock=[
 ["Chevrolet","Silverado",2007,2014,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",220,"CR182"],
 ["Dodge","Grand Caravan",2011,2020,"9.7\"","4CORE • 2GB/32GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering. OBD2, TPMS, DAB stick and headrest monitor shown in photo 6 are sold separately.",170,"CR183"],
 ["Chrysler","Grand Voyager",2001,2007,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Compare your dashboard with photo 2 before ordering.",180,"CR184"],
-["Dodge","Ram 1500 / 2500 / 3500",2002,2005,"9\"","4CORE",150,"CR185","frame",[],"with cable+CANBUS"],
+["Dodge","Ram 1500 / 2500 / 3500",2002,2005,"9.7\"","4CORE • 2GB/32GB • Assembled to order with cable and CANBUS. Match your radio to the green checks in photo 3. A factory JBL amplifier or different connector may require a separate harness and adapter (photo 4). Backup camera optional.",180,"CR185"],
 ["Dodge","Ram 1500 / 2500 / 3500",2013,2019,"9.7\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Manual climate controls only. Match your radio to the green check in photo 2. For 2019, send a dashboard photo to confirm fit before ordering.",220,"CR186","sold"],
 ["GMC","Sierra",2014,2018,"10.1\"","4CORE • 4GB/64GB • Cable and CANBUS included. Factory Bose systems with the two-wire connector shown in photo 5 require a separate decoder.",170,"CR181"],
 ["GMC","Yukon",2007,2014,"10\"","4CORE • 4GB/64GB • Assembled to order with cable and CANBUS. Confirm dashboard fit before ordering.",220,"CR182"],
@@ -517,6 +517,7 @@ const productImages={
  "CR155":["images/CR155/01.png","images/CR155/02.jpg","images/CR155/03.jpg","images/CR155/04.jpg","images/CR155/05.jpg","images/CR155/06.jpg","images/CR155/07.jpg","images/CR155/08.jpg"],
  "CR142":["images/CR142/01.jpg","images/CR142/02.jpg","images/CR142/03.jpg","images/CR142/04.jpg","images/CR142/05.jpg","images/CR142/06.jpg","images/CR142/07.jpg","images/CR142/08.jpg"],
  "CR172":["images/CR172/01.jpg","images/CR172/02.jpg","images/CR172/03.jpg","images/CR172/05.jpg","images/CR172/06.jpg","images/CR172/07.jpg","images/CR172/08.jpg"],
+ "CR185":["images/CR185/01.png","images/CR185/02.webp","images/CR185/03.webp","images/CR185/04.webp","images/CR185/05.webp","images/CR185/06.webp","images/CR185/07.webp"],
  "CR180":["images/CR180/01.jpg","images/CR180/02.jpg","images/CR180/03.jpg","images/CR180/04.jpg","images/CR180/05.jpg","images/CR180/06.jpg","images/CR180/07.jpg","images/CR180/08.jpg"],
  "CR178":["images/CR178/01.jpg","images/CR178/02.jpg","images/CR178/03.jpg","images/CR178/04.jpg","images/CR178/05.jpg","images/CR178/06.jpg"],
  "CR171":["images/CR171/01.jpeg","images/CR171/02.jpeg","images/CR171/03.avif","images/CR171/04.avif","images/CR171/05.jpg","images/CR171/06.jpg","images/CR171/07.jpg"],
@@ -714,7 +715,7 @@ const framePreviews={
 
 
 
- "CR185": "/images/frames/CR185.png"
+
 };
 for(const row of stock){
  const sku=row[7];
@@ -805,7 +806,7 @@ function card(x,detail=false){
 
 async function shareProduct(button){
  const x=JSON.parse(decodeURIComponent(button.dataset.key));
- const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184','CR165','CR172'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR180','CR178','CR171','CR169','CR168','CR167','CR166','CR161','CR157','CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
+ const path=x[8]==='frame'?'/#product/'+encodeURIComponent(x[7])+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR181','CR182','CR184','CR165','CR172'].includes(x[7])?'/#product/'+x[7]+'/'+encodeURIComponent(x[0]+' '+x[1]):['CR185','CR180','CR178','CR171','CR169','CR168','CR167','CR166','CR161','CR157','CR153','CR151','CR150','CR144','CR143','CR141','CR173','CR174','CR164','CR163','CR186','CR183','CR176','CR175','CR170','CR162','CR156','CR152','CR160','CR154','CR149','CR148','CR147','CR146','CR145','CR140','CR142','CR155','CR158','CR159','CR177'].includes(x[7])?'/#product/'+x[7]:productImages[x[7]]?'/products/'+[x[7].split(' / ')[0],x[0],x[1],x[2],x[3]].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/':'/#product/'+encodeURIComponent(x[7]);
  const url='https://isc-carplay.ca'+path;
  const title=x[0]+' '+x[1]+' '+x[2]+'–'+x[3]+' | ISC CarPlay';
  if(navigator.share){
